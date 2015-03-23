@@ -2,19 +2,19 @@
 
 ## Use 680x0-vX.Y.Z branch to create linux-user binary
  In this case, the best way to use it is to create a container.
-A [script](https://gitorious.org/qemu-m68k/qemu-m68k/source/scripts/debian-create-lxc.sh) does all the job automatically for you :
+A [script](https://github.com/vivier/qemu-m68k/blob/680x0-v2.2.0/scripts/debian-create-lxc.sh) does all the job automatically for you :
 
     scripts/debian-create-lxc.sh m68k
 
 but before you must configure correctly your environment :
 
-* copy (or link) lxc template [lxc-cross-debian](https://gitorious.org/qemu-m68k/qemu-m68k/source/scripts/lxc-cross-debian)  in /usr/share/lxc/templates/
+* copy (or link) lxc template [lxc-cross-debian](https://github.com/vivier/qemu-m68k/blob/680x0-v2.2.0/scripts/lxc-cross-debian)  in /usr/share/lxc/templates/
 
 for instance:
 
      ln -s $PWD/scripts/lxc-cross-debian /usr/share/lxc/templates/
 
-* configure binfmt interpreter using [qemu-binfmt-conf.sh](https://gitorious.org/qemu-m68k/qemu-m68k/source/scripts/qemu-binfmt-conf.sh) :
+* configure binfmt interpreter using [qemu-binfmt-conf.sh](https://github.com/vivier/qemu-m68k/blob/680x0-v2.2.0/scripts/qemu-binfmt-conf.sh) :
 
 on non-debian/ubuntu
 
@@ -44,7 +44,7 @@ the `init=/bin/bash` is needed because, qemu-system-m68k is not able to fork cor
 
 ## How to create a disk image ?
 
-I've added a [script](https://gitorious.org/qemu-m68k/qemu-m68k/source/scripts/lxc-img) creating automagically a qemu disk image from a container:
+I've added a [script](https://github.com/vivier/qemu-m68k/blob/680x0-v2.2.0/scripts/lxc-img) creating automagically a qemu disk image from a container:
 
     sudo scripts/lxc-img m68k.img -l mac -n virtm68k-etch-m68k 10G
 
