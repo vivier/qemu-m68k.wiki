@@ -54,10 +54,10 @@ QEMU and LXC container provide us a perfect and stable build environment : no mo
 
 Just create an user in your container and add it to sudoers, then login and :
 
-    $ wget --no-check-certificate https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.13.6.tar.gz
-    $ tar zxvf linux-3.13.6.tar.gz
+    $ wget --no-check-certificate https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.16.7.tar.gz
+    $ tar zxvf linux-3.16.7.tar.gz
     $ sudo apt-get install make gcc libc-dev bc
-    $ cd linux-3.13.6/
+    $ cd linux-3.16.7/
     $ make mac_defconfig
 
 you can add in your .config :
@@ -75,7 +75,7 @@ Just listen to the nice flow of the air  crossing my computer to refresh my over
 
 Then, you can use it with the `-kernel` option, providing the full container path, for instance :
 
-     -kernel /var/lib/lxc/virtm68k-etch-m68k/rootfs/home/laurent/linux-3.13.6/vmlinux
+     -kernel /var/lib/lxc/virtm68k-etch-m68k/rootfs/home/laurent/linux-3.16.7/vmlinux
 
 
 ## How to debug your kernel ?
@@ -90,7 +90,7 @@ Then run in the container, if it is not already done :
 
 You can now debug you kernel running in qemu on the same host from your container :
 
-    gdb linux-3.13.6/vmlinux
+    gdb linux-3.16.7/vmlinux
     target remote 10.0.3.1:1234
 
 But the debug information of the kernel is only available if your .config contains:
